@@ -1,0 +1,19 @@
+{
+  "name": "installed-browser-computer-use",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/chrome-computer-use.mjs",
+    "check": "node --check src/chrome-computer-use.mjs",
+    "e2e:wikipedia": "node src/chrome-computer-use.mjs --provider ollama --browser chrome --headless --url https://www.wikipedia.org --goal \"Search for Ada Lovelace, open the English Wikipedia article, and answer: what is the article title and what occupation is listed first in the opening description?\" --max-steps 12 --allowed-hosts www.wikipedia.org,en.wikipedia.org,wikipedia.org",
+    "e2e:aliexpress": "node src/chrome-computer-use.mjs --provider ollama --model minimax-m3:cloud --browser chrome --url \"https://www.aliexpress.us/w/wholesale-watch.html?SearchText=watch&minPrice=1&maxPrice=20&SortType=price_asc\" --goal \"You are already on an AliExpress watch search under $20 sorted by price. Read the product listings. Pick the cheapest real watch under $20. Answer with product name, price, and product URL. Do not login or checkout. Solve simple CAPTCHA/slide challenges if shown.\" --max-steps 25 --allowed-hosts aliexpress.com,aliexpress.us,www.aliexpress.com,www.aliexpress.us --trace-file runs/aliexpress-e2e-trace.jsonl --result-file runs/aliexpress-e2e-result.txt --user-data-dir .browser-profile-aliexpress",
+    "e2e:vh31": "node scripts/e2e-vh31.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "openai": "^6.9.1",
+    "playwright": "^1.56.1",
+    "selenium-webdriver": "^4.46.0"
+  }
+}
